@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Futebol da Rataiada</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <div class="conteudo">
+    <h1>Futebol da Rataiada</h1>
+    <p>Informe a galera, marque o nível de cada um e sorteie times equilibrados.</p>
+  </div>
+</header>
+
+<main class="conteudo grade">
+  <form id="formulario" class="painel" novalidate>
+    <div class="ajustes">
+      <label for="qtd-jogadores">Jogadores
+        <input id="qtd-jogadores" type="number" inputmode="numeric" min="2" max="60" value="10">
+      </label>
+      <label for="qtd-times">Times
+        <input id="qtd-times" type="number" inputmode="numeric" min="2" max="10" value="2">
+      </label>
+    </div>
+
+    <p id="resumo" class="resumo" aria-live="polite"></p>
+    <ol id="lista" class="lista"></ol>
+
+    <div class="acoes">
+      <button type="button" id="adicionar" class="botao secundario">Adicionar jogador</button>
+      <button type="button" id="exemplo" class="botao secundario">Preencher exemplo</button>
+      <button type="button" id="limpar" class="botao secundario">Limpar</button>
+    </div>
+    <p id="erro" class="erro" role="alert" hidden></p>
+    <button type="submit" class="botao principal">Sortear Times</button>
+  </form>
+
+  <section id="resultado" class="resultado" aria-live="polite">
+    <div id="vazio" class="vazio">
+      <h2>Campo vazio</h2>
+      <p>Os times aparecem aqui depois do sorteio.</p>
+    </div>
+
+    <div id="sorteados" hidden>
+      <div class="equilibrio">
+        <div class="equilibrio-topo">
+          <h2>Equilíbrio</h2>
+          <strong id="percentual"></strong>
+        </div>
+        <meter id="medidor" min="0" max="100" low="75" high="90" optimum="100" aria-label="Equilíbrio dos times"></meter>
+        <p id="explicacao"></p>
+      </div>
+      <div id="times" class="times"></div>
+      <button type="button" id="copiar" class="botao secundario">Copiar times</button>
+    </div>
+  </section>
+</main>
+
+<script src="sorteio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
